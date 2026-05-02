@@ -1,5 +1,5 @@
-use devkit_core::Cli;
 use clap::Parser;
+use devkit_core::Cli;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -19,6 +19,23 @@ async fn main() -> anyhow::Result<()> {
         }
         devkit_core::Commands::Dashboard => {
             devkit_tui::run_dashboard().await?;
+        }
+        devkit_core::Commands::Plugin(args) => {
+            let mut manager = devkit_plugin::PluginManager::new();
+            unsafe {
+                manager.load_all("./plugins")?;
+                manager.load_all("~/.devkit/plugins")?;
+            }
+
+            if let Some(plugin) = manager.plugins.get(&args.name) {
+                plugin.execute(args.args)?;
+            } else {
+                anyhow::bail!(
+                    "Plugin '{}' not found. Available plugins: {:?}",
+                    args.name,
+                    manager.plugins.keys().collect::<Vec<_>>()
+                );
+            }
         }
     }
 

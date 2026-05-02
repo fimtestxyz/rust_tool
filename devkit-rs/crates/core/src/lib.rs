@@ -43,6 +43,17 @@ pub enum Commands {
     Convert(ConvertArgs),
     /// Interactive TUI Dashboard
     Dashboard,
+    /// Run a plugin command
+    Plugin(PluginArgs),
+}
+
+#[derive(Parser, Debug)]
+pub struct PluginArgs {
+    /// Name of the plugin to run
+    pub name: String,
+    /// Arguments to pass to the plugin
+    #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+    pub args: Vec<String>,
 }
 
 #[derive(Parser, Debug)]

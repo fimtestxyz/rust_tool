@@ -7,3 +7,6 @@ edition.workspace = true
 devkit-core = { workspace = true }
 serde = { workspace = true }
 anyhow = { workspace = true }
+log = { workspace = true }
+libloading = { workspace = true }
+toml = { workspace = true }

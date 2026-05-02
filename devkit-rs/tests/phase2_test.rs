@@ -7,7 +7,7 @@ use std::process::Command;
 fn test_image_conversion() {
     let test_dir = "tests/test_data";
     let output_dir = "test_output";
-    
+
     // We are running from workspace root
     let devkit_path = Path::new("devkit-rs");
     let full_test_dir = devkit_path.join(test_dir);

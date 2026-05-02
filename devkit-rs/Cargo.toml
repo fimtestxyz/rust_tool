@@ -36,6 +36,8 @@ csv = "1.3"
 libproc = "0.14"
 ratatui = "0.26"
 crossterm = "0.27"
+libloading = "0.8"
+toml = "0.8"
 
 [package]
 name = "devkit-rs"
@@ -48,6 +50,7 @@ devkit-sys = { workspace = true }
 devkit-media = { workspace = true }
 devkit-convert = { workspace = true }
 devkit-tui = { workspace = true }
+devkit-plugin = { workspace = true }
 clap = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

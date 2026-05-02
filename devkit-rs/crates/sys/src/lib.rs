@@ -2,7 +2,7 @@ use anyhow::Result;
 use devkit_core::{OutputFormat, SysSubcommands};
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
-use sysinfo::{System, Pid};
+use sysinfo::{Pid, System};
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct ProcessInfo {
@@ -86,13 +86,13 @@ fn list_processes(sort: String, limit: Option<usize>, format: OutputFormat) -> R
 fn list_ports(port_filter: Option<u16>, format: OutputFormat) -> Result<()> {
     #[cfg(target_os = "macos")]
     {
-        use libproc::processes::{pids_by_type, ProcFilter};
-        use libproc::libproc::proc_pid::{listpidinfo, name};
-        use libproc::libproc::file_info::{pidfdinfo, ListFDs, ProcFDType};
+        use libproc::libproc::file_info::{ListFDs, ProcFDType, pidfdinfo};
         use libproc::libproc::net_info::{SocketFDInfo, SocketInfoKind};
+        use libproc::libproc::proc_pid::{listpidinfo, name};
+        use libproc::processes::{ProcFilter, pids_by_type};
 
         let mut results = Vec::new();
-        
+
         if let Ok(pids) = pids_by_type(ProcFilter::All) {
             for pid in pids {
                 if let Ok(fds) = listpidinfo::<ListFDs>(pid as i32, 1024) {
@@ -101,7 +101,10 @@ fn list_ports(port_filter: Option<u16>, format: OutputFormat) -> Result<()> {
                             if let Ok(socket) = pidfdinfo::<SocketFDInfo>(pid as i32, fd.proc_fd) {
                                 if socket.psi.soi_kind == SocketInfoKind::Tcp as i32 {
                                     unsafe {
-                                        let port = u16::from_be(socket.psi.soi_proto.pri_tcp.tcpsi_ini.insi_lport as u16);
+                                        let port = u16::from_be(
+                                            socket.psi.soi_proto.pri_tcp.tcpsi_ini.insi_lport
+                                                as u16,
+                                        );
                                         if port_filter.is_none() || port_filter == Some(port) {
                                             let process_name = name(pid as i32).unwrap_or_default();
                                             results.push(PortMapping {
@@ -118,7 +121,7 @@ fn list_ports(port_filter: Option<u16>, format: OutputFormat) -> Result<()> {
                 }
             }
         }
-        
+
         match format {
             OutputFormat::Json => println!("{}", serde_json::to_string_pretty(&results)?),
             OutputFormat::Csv => {
@@ -133,7 +136,11 @@ fn list_ports(port_filter: Option<u16>, format: OutputFormat) -> Result<()> {
                 let mut table = Table::new();
                 table.set_header(vec!["Port", "PID", "Process"]);
                 for res in results {
-                    table.add_row(vec![res.port.to_string(), res.pid.to_string(), res.process_name]);
+                    table.add_row(vec![
+                        res.port.to_string(),
+                        res.pid.to_string(),
+                        res.process_name,
+                    ]);
                 }
                 println!("{table}");
             }
@@ -154,7 +161,7 @@ async fn show_top(interval_ms: u64, watch: bool, _format: OutputFormat) -> Resul
 
     loop {
         sys.refresh_all();
-        
+
         if watch {
             print!("{}[2J", 27 as char); // Clear screen
         }
@@ -162,7 +169,7 @@ async fn show_top(interval_ms: u64, watch: bool, _format: OutputFormat) -> Resul
         println!("System Metrics (Interval: {}ms)", interval_ms);
         println!("Total Memory: {} MB", sys.total_memory() / 1024 / 1024);
         println!("Used Memory: {} MB", sys.used_memory() / 1024 / 1024);
-        
+
         for cpu in sys.cpus() {
             println!("CPU {}: {:.1}%", cpu.name(), cpu.cpu_usage());
         }

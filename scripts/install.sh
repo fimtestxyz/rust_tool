@@ -25,7 +25,7 @@ fi
 
 # 2. Build in release mode
 echo "📦 Building $SOURCE_BINARY in release mode..."
-cd "$PROJECT_ROOT"
+cd "$PROJECT_ROOT/devkit-rs"
 cargo build --release
 
 # 3. Check for install directory

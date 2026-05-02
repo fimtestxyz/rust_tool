@@ -18,7 +18,7 @@ async fn convert_doc(input: &str, output: &str, format: &str) -> anyhow::Result<
     if !input_path.exists() {
         anyhow::bail!("Input file does not exist: {}", input);
     }
-    
+
     // In a real implementation, we'd use a crate like `pdf-extract` or similar
     std::fs::write(output, "Document content placeholder")?;
     println!("Successfully converted document.");
