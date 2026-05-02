@@ -1,0 +1,57 @@
+[workspace]
+members = [
+    "crates/*",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["devkit-rs contributors"]
+repository = "https://github.com/devkit-rs/devkit-rs"
+
+[workspace.dependencies]
+devkit-core = { path = "crates/core" }
+devkit-sys = { path = "crates/sys" }
+devkit-media = { path = "crates/media" }
+devkit-convert = { path = "crates/convert" }
+devkit-plugin = { path = "crates/plugin" }
+devkit-tui = { path = "crates/tui" }
+
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.37", features = ["full"] }
+sysinfo = "0.30"
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.11"
+image = "0.25"
+indicatif = { version = "0.17", features = ["rayon"] }
+walkdir = "2.5"
+rayon = "1.10"
+comfy-table = "7.1"
+csv = "1.3"
+libproc = "0.14"
+ratatui = "0.26"
+crossterm = "0.27"
+
+[package]
+name = "devkit-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+devkit-core = { workspace = true }
+devkit-sys = { workspace = true }
+devkit-media = { workspace = true }
+devkit-convert = { workspace = true }
+devkit-tui = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+env_logger = { workspace = true }
+image = { workspace = true }

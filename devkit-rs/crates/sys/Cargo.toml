@@ -1,0 +1,15 @@
+[package]
+name = "devkit-sys"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+devkit-core = { workspace = true }
+sysinfo = { workspace = true }
+serde = { workspace = true }
+anyhow = { workspace = true }
+libproc = { workspace = true }
+comfy-table = { workspace = true }
+csv = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }

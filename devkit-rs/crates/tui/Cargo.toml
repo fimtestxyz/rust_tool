@@ -1,0 +1,13 @@
+[package]
+name = "devkit-tui"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+devkit-core = { workspace = true }
+devkit-sys = { workspace = true }
+ratatui = { workspace = true }
+crossterm = { workspace = true, features = ["event-stream"] }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+sysinfo = { workspace = true }

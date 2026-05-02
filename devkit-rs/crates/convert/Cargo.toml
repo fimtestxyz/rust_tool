@@ -1,0 +1,11 @@
+[package]
+name = "devkit-convert"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+devkit-core = { workspace = true }
+serde = { workspace = true }
+anyhow = { workspace = true }
+walkdir = { workspace = true }
+tokio = { workspace = true }

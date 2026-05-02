@@ -1,0 +1,25 @@
+# Rust
+target/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+
+# Test Artifacts
+test_output/
+test_data/
+devkit-rs/test_output/
+devkit-rs/tests/test_data/
